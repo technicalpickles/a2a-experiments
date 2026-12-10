@@ -39,7 +39,7 @@ Each document has one job — don't blend them:
   new dated section per work session rather than editing old ones.
 - **`docs/UPSTREAM.md`** tracks findings that belong in someone else's repo (a2a-sdk,
   a2acode, a2a-cli, a2a-inspector) — the trace, the repro, and the framing each report
-  needs. Taskwarrior holds status and is the actionable backlog; this doc holds the "why"
+  needs. The skift project `a2a-experiments` holds status and is the actionable backlog; this doc holds the "why"
   so an issue can be written later without rediscovering it. Add an entry when a DEVLOG
   finding turns out to be upstream's problem rather than ours.
 
@@ -115,7 +115,7 @@ referenced throughout the docs:
   `ericabouaf/a2a-cli` (upstream has no `repository` field in its npm metadata, hence the
   fork-first approach) on branch `a2a-sdk-1.0-migration`, patched for the same SDK-shape issue.
   `npm link`ed globally rather than installed from npm, so `a2a-cli` on `PATH` resolves here.
-  Upstreaming the fix is tracked outside this repo (taskwarrior, project `a2a-experiments`).
+  Upstreaming the fix is tracked outside this repo (skift project `a2a-experiments`).
 
 `a2a-rig/` is the out-of-tree `playback` backend package and pytest harness (`a2a-sdk` +
 pytest-asyncio) that imports a2acode rather than forking it — per DESIGN-v3 §7, no fork of
