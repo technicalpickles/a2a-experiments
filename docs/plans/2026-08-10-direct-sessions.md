@@ -1,7 +1,5 @@
 # direct-sessions Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** The walking skeleton of the cockpit — start a mission in a browser, chat with a
 fake repo agent in free text over genuine A2A through a contextId-routed proxy, and answer
 an approval, zero inference.
@@ -20,7 +18,7 @@ service in front of it.
 `@a2a-js/sdk` 1.0.1 (frontend). `a2a-rig` as an editable path dependency (dev group) for
 its server harness and event helpers.
 
-**Spec:** `docs/superpowers/specs/2026-08-09-a2a-orchestrator-design.md` — the
+**Spec:** `docs/design/2026-08-09-a2a-orchestrator-design.md` — the
 `direct-sessions` milestone bullet plus the "Appendix: verified facts for implementers."
 Scope is this milestone only: no orchestrator agent, no recording, no replay, no worktrees,
 no approval-inbox REST, no Playwright. Later milestones plan themselves when their inputs
@@ -2112,7 +2110,7 @@ agents, watch sessions stream, answer approvals from one place. This is the
 `direct-sessions` walking skeleton: direct chats with repo agents through a
 contextId-routed pass-through proxy, against
 [a2a-rig](../a2a-rig/README.md)'s deterministic fakes. The design of record
-is [the spec](../docs/superpowers/specs/2026-08-09-a2a-orchestrator-design.md).
+is [the spec](../docs/design/2026-08-09-a2a-orchestrator-design.md).
 
 ## Layout
 
@@ -2189,7 +2187,7 @@ git commit -m "Add the a2a-orchestrator README with the direct-sessions demo"
 The 👀 demo, performed end to end in a browser: start a fresh mission, chat with a fake
 repo in free text over genuine A2A, answer an approval via `input-required` — use cases
 1 and 4, zero inference. Then hand off per
-`superpowers:finishing-a-development-branch` (merge to `main`, clean up the worktree).
+`git:pull-request` (merge to `main`, clean up the worktree).
 DEVLOG entry and PLAN.md notes happen at session close per repo convention; the PLAN.md
 Phase 6 bullet stays **unchecked** until `e2e-suite`.
 ```

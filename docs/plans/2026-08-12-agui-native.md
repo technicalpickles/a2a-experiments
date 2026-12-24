@@ -1,11 +1,9 @@
 # AG-UI Native Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** The browser stops speaking A2A and speaks AG-UI; the service becomes the A2A
 client, translating at one tested seam; the cockpit's chat surface is CopilotKit React.
 
-**Architecture:** Per `docs/superpowers/specs/2026-08-12-agui-native-design.md`. New
+**Architecture:** Per `docs/design/2026-08-12-agui-native-design.md`. New
 service plane: `agui.py` (POST `/agui/run`, threadId-routed, SSE out), `translate.py`
 (both directions of the seam, heavily unit-tested), `a2a_client.py` (service-side A2A
 conversations, parked-task registry). Frontend: CopilotKit provider-per-chat over

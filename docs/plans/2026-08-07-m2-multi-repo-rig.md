@@ -1,14 +1,12 @@
 # M2 Multi-Repo Rig Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Turn the single-scenario `playback` server into a directory of fake repos, served from one process with a JSON registry, that a frontend and agent tests can develop against offline.
 
 **Architecture:** A repo is a directory (`repo.yaml` for identity, `scenarios/*.yaml` for plays). One parent Starlette app serves a JSON index at `/` and mounts one `build_app()` per repo at `/repos/<name>/`. The single-repo-per-process path is retained as `--repo`, because it is what proves the registry abstraction is topology-independent.
 
 **Tech Stack:** Python 3.13, `a2a-sdk` 1.1.2, a2acode v0.6.2 (pinned git dep), Starlette, uvicorn, pytest + pytest-asyncio (`asyncio_mode = "auto"`), PyYAML.
 
-**Spec:** `docs/superpowers/specs/2026-08-07-m2-multi-repo-rig-design.md`
+**Spec:** `docs/design/2026-08-07-m2-multi-repo-rig-design.md`
 
 ## Global Constraints
 

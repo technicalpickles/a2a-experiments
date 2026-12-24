@@ -1,8 +1,8 @@
 # Implementation notes: cockpit "Phosphor" redesign
 
 Short reference doc, written after the fact. Not a spec in the design-then-build sense — the
-spec that drove this work is `docs/superpowers/specs/2026-08-14-cockpit-ui-redesign-brief.md`
-and the plan is `docs/superpowers/plans/2026-08-14-cockpit-phosphor.md`. This is the "how the
+spec that drove this work is `docs/design/2026-08-14-cockpit-ui-redesign-brief.md`
+and the plan is `docs/plans/2026-08-14-cockpit-phosphor.md`. This is the "how the
 CopilotKit theming actually works" reference for whoever touches it next, plus a pointer back
 to where the palette came from. See `docs/DEVLOG.md`'s 2026-08-14 entry for the narrative.
 
@@ -11,7 +11,7 @@ to where the palette came from. See `docs/DEVLOG.md`'s 2026-08-14 entry for the 
 The Phosphor palette (dark-first, phosphor-green accent, 2px flat radius, all-monospace) is
 defined in full in `~/Downloads/design_handoff_cockpit_phosphor/README.md` and
 `tokens.css` — the design authority for this work, produced by an external design session
-working from `docs/superpowers/specs/2026-08-14-cockpit-ui-redesign-brief.md`. That bundle
+working from `docs/design/2026-08-14-cockpit-ui-redesign-brief.md`. That bundle
 isn't checked into this repo; the values it specifies landed verbatim as CSS custom properties
 in `a2a-orchestrator/frontend/src/index.css`. If the palette needs to change, that README is
 where the rationale and exact oklch values live — don't reverse-engineer them from the CSS.

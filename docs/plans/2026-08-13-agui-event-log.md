@@ -1,10 +1,8 @@
 # AG-UI Event Log Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Persist both directions of the AG-UI seam to SQLite, replay history through the connect handshake on remount, keep pending approvals answerable across service restarts, and close the three hardening gaps in the run loop.
 
-**Architecture:** `agui.py` writes every outbound AG-UI event and each incoming message tail to a new `events` table as the stream flows; a new `/agui/connect` endpoint folds the log into AG-UI messages and answers the `connectAgent()` call CopilotKit already makes on mount (via a tiny `HttpAgent` subclass). Pending-approval state moves from an in-memory dict to three nullable columns on `chats`, and the browser re-arms a pending card via `copilotkit.runTool()`. Spec: `docs/superpowers/specs/2026-08-13-agui-event-log-design.md`.
+**Architecture:** `agui.py` writes every outbound AG-UI event and each incoming message tail to a new `events` table as the stream flows; a new `/agui/connect` endpoint folds the log into AG-UI messages and answers the `connectAgent()` call CopilotKit already makes on mount (via a tiny `HttpAgent` subclass). Pending-approval state moves from an in-memory dict to three nullable columns on `chats`, and the browser re-arms a pending card via `copilotkit.runTool()`. Spec: `docs/design/2026-08-13-agui-event-log-design.md`.
 
 **Tech Stack:** Python (Starlette, `ag-ui-protocol` 0.1.19, `a2a-sdk`, sqlite3), pytest + pytest-asyncio pinned against the playback rig, React + `@copilotkit/react-core` 1.67.1 (`/v2` subpath) + `@ag-ui/client` 0.0.57.
 
@@ -1594,4 +1592,4 @@ git add docs/DEVLOG.md
 git commit -m "DEVLOG: the event log ships — replay, pending survival, hardening"
 ```
 
-Then hand off to superpowers:finishing-a-development-branch (merge to main, push, remove the worktree).
+Then hand off to git:pull-request (merge to main, push, remove the worktree).

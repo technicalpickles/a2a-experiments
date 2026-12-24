@@ -757,7 +757,7 @@ Noted here so the decision not to file is a decision rather than an oversight.
 ## @copilotkit/react-core (`CopilotKit/CopilotKit`)
 
 Two gaps found 2026-08-14 building cockpit's "Phosphor" redesign
-(`docs/superpowers/plans/2026-08-14-cockpit-phosphor.md`), both against
+(`docs/plans/2026-08-14-cockpit-phosphor.md`), both against
 `@copilotkit/react-core@1.67.1`, both drafts — neither has been re-derived against the
 package's current shipped source since, per this doc's own rule that a lead is not a verified
 claim until that pass happens.

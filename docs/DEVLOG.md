@@ -1561,7 +1561,7 @@ pending. Six issues out.
 ## 2026-08-09 → 10 — The consumer gets its spec: the cockpit, missions, and A2A turtles
 
 Brainstormed Phase 6's last bullet (taskwarrior `9b3c2a04`) into a spec:
-`docs/superpowers/specs/2026-08-09-a2a-orchestrator-design.md`, eighteen commits of
+`docs/design/2026-08-09-a2a-orchestrator-design.md`, eighteen commits of
 iteration, three crit review rounds (16 comments, all addressed). The deliverable is a
 product now, not a demo: a **cockpit** for coordinating agent work across repos —
 missions (emergent groupings of chats + worktrees), an orchestrator agent you chat with
@@ -1599,7 +1599,7 @@ Rig untouched. Next session: `writing-plans` for `direct-sessions`.
 ## 2026-08-10 — direct-sessions ships: the cockpit's walking skeleton, subagent-driven
 
 Executed the `direct-sessions` plan (written this morning from the parked handoff,
-`docs/superpowers/plans/2026-08-10-direct-sessions.md`) via subagent-driven development:
+`docs/plans/2026-08-10-direct-sessions.md`) via subagent-driven development:
 eight tasks, each with a fresh implementer and a task-scoped review, then a whole-branch
 review and the 👀 demo in a real Chrome. `a2a-orchestrator/` now exists: SQLite store,
 catalog index provider, management REST, the contextId-routed pass-through A2A proxy, an
@@ -1783,7 +1783,7 @@ most visible argument for the event-log followup (`fc4eb2d8`).
 
 The deferral 2026-08-12 named twice — "history is advisory," and the message gap it
 called the sharpest one — got paid off today. Spec
-`docs/superpowers/specs/2026-08-13-agui-event-log-design.md`, one branch of commits
+`docs/design/2026-08-13-agui-event-log-design.md`, one branch of commits
 (`8f75ece..973c090`), merged to `main`. Every message crossing the AG-UI seam, both
 directions, now lands in a SQLite `events` table as it happens; a remounted pane
 replays the whole prior conversation through the protocol's own connect handshake; a
@@ -1868,12 +1868,12 @@ explicitly, unchanged by today's work.
 
 A design handoff bundle landed in `~/Downloads/design_handoff_cockpit_phosphor/` — README,
 HTML mocks (current vs. redesign), `tokens.css`, an implementation plan — the product of an
-external design session working from `docs/superpowers/specs/2026-08-14-cockpit-ui-redesign-brief.md`.
+external design session working from `docs/design/2026-08-14-cockpit-ui-redesign-brief.md`.
 "Phosphor": dark-first, all-monospace, phosphor-green accent, 2px flat radius everywhere, text
 glyphs instead of icons (`▸ ▾ ▴ ✕ ⏎ ↑↓ ↻ >`). The README was named design authority — where a
 mock and the README disagreed, the README won.
 
-Implementation followed `docs/superpowers/plans/2026-08-14-cockpit-phosphor.md` via
+Implementation followed `docs/plans/2026-08-14-cockpit-phosphor.md` via
 subagent-driven development: six slices (`tokens-theme-wiring`, `app-shell`, `repo-picker`,
 `chat-stream-reskin`, `approval-card`, `error-surfaces`), each implemented by a subagent,
 reviewed, and fixed before the next started. Three fix rounds total — composer pointer-events /
