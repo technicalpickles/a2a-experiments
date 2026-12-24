@@ -64,12 +64,12 @@ Each document has one job — don't blend them:
   `phase5-acp-plan-run.jsonl` is the ACP-backed run that pins the `plan` artifact contract.
   `phase5-plan-probe.jsonl` plus `phase5-session-tools.json` are the evidence that
   `--backend claude` can't emit plans at all (see `docs/UPSTREAM.md`).
-- **`docs/superpowers/specs/YYYY-MM-DD-*.md`** are per-milestone design specs produced by the
-  `brainstorming` skill before implementation. They settle the questions one milestone opens
+- **`docs/design/YYYY-MM-DD-*.md`** are per-milestone design specs written
+  before implementation. They settle the questions one milestone opens
   and are historical once it ships — the architectural decisions in them graduate into
   DESIGN-v3, which stays the plan of record. Don't edit a shipped spec to reflect what
   changed; note it in DEVLOG and update DESIGN-v3.
-- **`docs/superpowers/plans/YYYY-MM-DD-*.md`** are the per-milestone execution plans the specs
+- **`docs/plans/YYYY-MM-DD-*.md`** are the per-milestone execution plans the specs
   feed. Same rule: historical once shipped, corrections go to DEVLOG and DESIGN-v3. **One
   exception** — a plan holds runnable commands (`git mv`, `mv`, pytest invocations), and a
   historical document that hands you a wrong command is a worse hazard than one with stale

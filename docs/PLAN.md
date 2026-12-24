@@ -203,7 +203,7 @@ scripted plans that `--backend claude` cannot currently produce.
       cockpit's walking skeleton: missions, the contextId-routed A2A proxy, and a
       browser chat with approvals against the rig, 32 tests. Stays unchecked until
       the spec's `e2e-suite` milestone lands; see
-      `docs/superpowers/plans/2026-08-10-direct-sessions.md` and DEVLOG.)*
+      `docs/plans/2026-08-10-direct-sessions.md` and DEVLOG.)*
 
 Done along the way: **`repo` and `scenario` were split.** One YAML had been
 carrying both an agent's identity and its script, a conflation inherited from

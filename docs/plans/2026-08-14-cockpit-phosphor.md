@@ -1,7 +1,5 @@
 # Cockpit "Phosphor" Redesign Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Recreate the "Phosphor" design (dark-first, all-mono, phosphor-green) across cockpit's shell and CopilotKit chat pane, per the design handoff in `~/Downloads/design_handoff_cockpit_phosphor/`.
 
 **Architecture:** Tailwind v4 (`@tailwindcss/vite`) with the Phosphor palette declared as CSS custom properties at `:root`/`[data-copilotkit]` (dark under `.dark`), mapped into Tailwind via `@theme inline`. The chat pane reskins through two mechanisms: token override at `[data-copilotkit]` (beats CopilotKit's own `:root`-scoped defaults), and CopilotKit v2's slot system (`messageView.userMessage`, `messageView.assistantMessage`, `messageView.cursor`, `input`) for the structural changes (prefix-style messages, custom composer). shadcn-style `components/ui/button.tsx` via `class-variance-authority`; the repo picker is a hand-rolled listbox (the design's trigger-as-input combobox doesn't match cmdk's panel-input pattern, so cmdk/radix are deliberately not used).
@@ -963,7 +961,7 @@ Orchestrator-driven (browser tools against the dev server + design mocks side by
 **Files:**
 - Modify: `docs/DEVLOG.md` (new dated section, 2026-08-14)
 - Modify: `docs/UPSTREAM.md` (two new CopilotKit entries)
-- Create: `docs/superpowers/specs/2026-08-14-cockpit-phosphor-implementation-notes.md`
+- Create: `docs/design/2026-08-14-cockpit-phosphor-implementation-notes.md`
 
 - [ ] **Step 1: DEVLOG entry** — narrative: design handoff received (external session produced the Phosphor system), implementation approach chosen (Tailwind v4 + cva; cmdk skipped because the trigger-as-input combobox doesn't fit its panel-input pattern), the `[data-copilotkit]` token override verified against 1.67.1, the v2 slot system (`messageView`/`input` slots) as the mechanism for the structural chat reskin, and the known data gaps (no repo reachability, no chat status → those states omitted).
 - [ ] **Step 2: UPSTREAM.md entries** — both are CopilotKit gaps this design ran into (frame as leads, per the file's own rules): (a) HITL `render` exposes no decision once `status === 'complete'` — an honest receipt ("ALLOWED"/"DENIED") requires the component to remember what it sent, and a reload loses it; (b) `RUN_ERROR` has no supported way to clear a sticky error banner on the next run — both are half-documented in `ChatPane.tsx` comments already; cite the file/lines.

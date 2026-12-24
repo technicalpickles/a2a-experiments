@@ -1,14 +1,12 @@
 # M3: the scenario factory — Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Capture a real agent run as a scenario file, so the rig's scenario library has a recorded backbone instead of a hand-imagined one.
 
 **Architecture:** A `RecordingBackend` decorator wraps any a2acode `Backend` and hands the inner backend a proxy `BackendSession` that tees `emit()` and `request_permission()` into a scenario document, forwarding both unchanged. A `rig-record` CLI builds a real backend via a2acode's public `make_backend()`, wraps it, and serves it so a real A2A client can drive the run — including the `input-required` permission round trip. Recording `playback` itself is a supported mode, which is what makes the whole thing testable at zero inference cost.
 
 **Tech Stack:** Python 3.13+, `a2a-sdk==1.1.2`, `a2acode` pinned at `v0.6.2`, PyYAML, pytest + pytest-asyncio, `uv`.
 
-**Spec:** `docs/superpowers/specs/2026-08-07-m3-scenario-factory-design.md`
+**Spec:** `docs/design/2026-08-07-m3-scenario-factory-design.md`
 
 ## Global Constraints
 

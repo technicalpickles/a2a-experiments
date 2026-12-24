@@ -6,9 +6,9 @@ speaks AG-UI (CopilotKit over `POST /agui/run` + SSE); the service is the
 A2A client, translating between the two vocabularies at one tested seam
 (`translate.py`), against [a2a-rig](../a2a-rig/README.md)'s deterministic
 fakes or a live a2acode interchangeably. The design of record is
-[the AG-UI spec](../docs/superpowers/specs/2026-08-12-agui-native-design.md),
+[the AG-UI spec](../docs/design/2026-08-12-agui-native-design.md),
 which revises one decision of
-[the original spec](../docs/superpowers/specs/2026-08-09-a2a-orchestrator-design.md).
+[the original spec](../docs/design/2026-08-09-a2a-orchestrator-design.md).
 
 ## Layout
 
